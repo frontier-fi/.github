@@ -26,6 +26,8 @@ Identical across all chains. Full records and LP oracle factories live in [`depl
 | `BatchRouter` | `0x7D08bc34e444848983227E266F61146A7e935A94` |
 | `BufferRouter` | `0xf921Cc4B31417eED5FD1B82B15B8b5549b605630` |
 | `CompositeLiquidityRouter` | `0x96Eb97f030C04A98EF83191d9704e5Ba7836Bf3D` |
+| `AggregatorRouter` | `0xDAB3183AC1F98B3caDDaE23087EC8e6dcd5D1E66` |
+| `AggregatorBatchRouter` | `0x143326662A8D4F1dB8bf96f71163183954947430` |
 | `WeightedPoolFactory` | `0xC55Ea8a9de28CEDd9Eb1384CecD0D0437B71aB9a` |
 | `StablePoolFactory` | `0xB74Fe587fad28adbf152b511E199665D56D40755` |
 | `GyroECLPPoolFactory` | `0xED6D268cAdBea94c34E531C3401d41a882D66A8D` |
