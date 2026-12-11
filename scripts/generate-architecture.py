@@ -79,9 +79,9 @@ def render_svg(mode: str) -> str:
             f'font-family="{FONT_SANS}" font-size="11.5" fill="{color}">{escape(text)}</text>'
         )
 
-    # --- Subtle registries container (x=52..304, y=108..220) ---
+    # --- Subtle registries container (x=52..304, y=137..199) ---
     parts.append(
-        f'<rect x="52" y="108" width="252" height="112" rx="12" '
+        f'<rect x="52" y="137" width="252" height="62" rx="12" '
         f'fill="{t["group_fill"]}" fill-opacity="{t["group_fill_opacity"]}" '
         f'stroke="{t["group_stroke"]}" stroke-width="1.1" stroke-dasharray="4 3"/>'
     )
@@ -89,17 +89,17 @@ def render_svg(mode: str) -> str:
     # === EDGES ===
 
     # 1. balancer-v3-erc4626-tests -. informs .-> metadata & code-review
-    path_edge("M 176 58 L 176 88", dashed=True, arrow=False)
-    path_edge("M 176 88 L 124 88 Q 116 88 116 96 L 116 117", dashed=True)
-    path_edge("M 176 88 L 228 88 Q 236 88 236 96 L 236 117", dashed=True)
-    edge_label(185, 77, "informs", anchor="start", dashed=True)
+    path_edge("M 176 58 L 176 104", dashed=True, arrow=False)
+    path_edge("M 176 104 L 124 104 Q 116 104 116 112 L 116 146", dashed=True)
+    path_edge("M 176 104 L 228 104 Q 236 104 236 112 L 236 146", dashed=True)
+    edge_label(185, 86, "informs", anchor="start", dashed=True)
 
-    # 2. Registries (all 4) -. raw main .-> backend
+    # 2. Registries (metadata & code-review) -. raw main .-> backend
     path_edge("M 304 168 L 469 168", dashed=True)
     edge_label(396, 160, "raw main", anchor="middle", dashed=True)
 
     # 3. metadata -. raw main .-> frontend (clean outer-left channel)
-    path_edge("M 64 139 L 26 139 Q 18 139 18 147 L 18 440 Q 18 448 26 448 L 469 448", dashed=True)
+    path_edge("M 64 168 L 26 168 Q 18 168 18 176 L 18 440 Q 18 448 26 448 L 469 448", dashed=True)
     edge_label(220, 440, "raw main", anchor="middle", dashed=True)
 
     # 4. subgraphs -> backend (Ormi GraphQL)
@@ -136,10 +136,8 @@ def render_svg(mode: str) -> str:
 
     # === NODES ===
     node(52, 20, 252, 38, "balancer-v3-erc4626-tests")
-    node(64, 120, 104, 38, "metadata")
-    node(180, 120, 112, 38, "code-review")
-    node(64, 170, 104, 38, "tokenlists")
-    node(180, 170, 112, 38, "blocklist")
+    node(64, 149, 104, 38, "metadata")
+    node(180, 149, 112, 38, "code-review")
     node(176, 301, 116, 38, "maths")
 
     node(472, 20, 128, 38, "subgraphs", spine=True)
