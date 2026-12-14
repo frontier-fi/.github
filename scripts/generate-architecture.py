@@ -88,25 +88,19 @@ def render_svg(mode: str) -> str:
 
     # === EDGES ===
 
-    # 1. balancer-v3-erc4626-tests -. informs .-> metadata & code-review
-    path_edge("M 176 58 L 176 104", dashed=True, arrow=False)
-    path_edge("M 176 104 L 124 104 Q 116 104 116 112 L 116 146", dashed=True)
-    path_edge("M 176 104 L 228 104 Q 236 104 236 112 L 236 146", dashed=True)
-    edge_label(185, 86, "informs", anchor="start", dashed=True)
-
-    # 2. Registries (metadata & code-review) -. raw main .-> backend
+    # 1. Registries (metadata & code-review) -. raw main .-> backend
     path_edge("M 304 168 L 469 168", dashed=True)
     edge_label(396, 160, "raw main", anchor="middle", dashed=True)
 
-    # 3. metadata -. raw main .-> frontend (clean outer-left channel)
+    # 2. metadata -. raw main .-> frontend (clean outer-left channel)
     path_edge("M 64 168 L 26 168 Q 18 168 18 176 L 18 440 Q 18 448 26 448 L 469 448", dashed=True)
     edge_label(220, 440, "raw main", anchor="middle", dashed=True)
 
-    # 4. subgraphs -> backend (Ormi GraphQL)
+    # 3. subgraphs -> backend (Ormi GraphQL)
     path_edge("M 536 58 L 536 157", dashed=False)
     edge_label(545, 112, "Ormi GraphQL", anchor="start", dashed=False)
 
-    # 5. deployments -.-> subgraphs, backend, sdk
+    # 4. deployments -.-> subgraphs, backend, sdk
     path_edge("M 776 182 L 724 182", dashed=True, arrow=False)
     path_edge("M 724 182 L 724 47 Q 724 39 716 39 L 603 39", dashed=True)
     edge_label(733, 102, "manual + ABIs", anchor="start", dashed=True)
@@ -115,7 +109,7 @@ def render_svg(mode: str) -> str:
     path_edge("M 724 182 L 724 312 Q 724 320 716 320 L 603 320", dashed=True)
     edge_label(733, 258, "update:deployments", anchor="start", dashed=True)
 
-    # 6. backend -> sdk & backend -> frontend (GraphQL + codegen)
+    # 5. backend -> sdk & backend -> frontend (GraphQL + codegen)
     path_edge("M 524 204 L 524 252", dashed=False, arrow=False)
     path_edge("M 524 252 L 544 252 Q 552 252 552 260 L 552 297", dashed=False)
     # Clean gap around y=320 where maths->sdk crosses horizontally (true transparency on every theme)
@@ -123,11 +117,11 @@ def render_svg(mode: str) -> str:
     path_edge("M 486 327 L 486 417", dashed=False)
     edge_label(533, 234, "GraphQL + codegen", anchor="start", dashed=False)
 
-    # 7. sdk -> frontend (npm)
+    # 6. sdk -> frontend (npm)
     path_edge("M 552 340 L 552 417", dashed=False)
     edge_label(561, 383, "npm", anchor="start", dashed=False)
 
-    # 8. maths -> backend, sdk, frontend (npm)
+    # 7. maths -> backend, sdk, frontend (npm)
     path_edge("M 292 320 L 340 320", dashed=False, arrow=False)
     path_edge("M 340 320 L 340 202 Q 340 194 348 194 L 469 194", dashed=False)
     path_edge("M 340 320 L 501 320", dashed=False)
@@ -135,7 +129,6 @@ def render_svg(mode: str) -> str:
     edge_label(316, 311, "npm", anchor="middle", dashed=False)
 
     # === NODES ===
-    node(52, 20, 252, 38, "balancer-v3-erc4626-tests")
     node(64, 149, 104, 38, "metadata")
     node(180, 149, 112, 38, "code-review")
     node(176, 301, 116, 38, "maths")
